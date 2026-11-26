@@ -1,0 +1,434 @@
+
+/* =========================================
+   WANDERGO TRAVELS - PREMIUM UI UPGRADE
+   Add this CSS at the END of style.css
+========================================= */
+
+/* Modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #087f8c;
+    --primary-dark: #075b68;
+    --accent: #ffb703;
+    --page-bg: #f5f8fa;
+    --card-bg: #ffffff;
+    --text: #183044;
+    --muted: #718096;
+    --border: #e3ebef;
+    --shadow: 0 12px 35px rgba(15, 60, 75, 0.10);
+}
+
+/* Global styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--page-bg);
+    letter-spacing: 0.1px;
+}
+
+.container {
+    width: min(1200px, 92%);
+}
+
+/* Navigation */
+.site-header {
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 3px 20px rgba(0,0,0,0.04);
+}
+
+.navbar {
+    min-height: 85px;
+}
+
+.brand {
+    font-size: 25px;
+    letter-spacing: -1px;
+    color: var(--primary);
+}
+
+.brand-icon {
+    font-size: 36px;
+}
+
+.navbar nav a {
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    left: 0;
+    bottom: -8px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+
+.theme-button {
+    border-radius: 30px;
+    padding: 10px 19px;
+    transition: 0.3s;
+}
+
+.theme-button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Hero section */
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 35, 48, 0.90),
+            rgba(5, 65, 78, 0.58)
+        ),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800')
+        center/cover no-repeat;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -2px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #e7f5fa;
+}
+
+.eyebrow {
+    color: #ffc857;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.hero .primary-button {
+    padding: 15px 30px;
+    border-radius: 35px;
+    background: var(--accent);
+    color: #183044;
+    box-shadow: 0 8px 22px rgba(255,183,3,0.25);
+}
+
+.hero .primary-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* Promotional section */
+.promo-section {
+    background: linear-gradient(120deg, #e0f7fa, #f0fbff);
+    padding: 35px 0;
+}
+
+.promo-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.welcome-message {
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: none;
+    padding: 20px;
+}
+
+/* Preference section */
+.preferences-section {
+    padding: 75px 0;
+}
+
+.preferences-section h2,
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.form-group select,
+.packages-toolbar select {
+    min-height: 50px;
+    border-radius: 12px;
+    border: 1px solid #dce7ed;
+    padding: 12px 15px;
+    transition: 0.3s;
+}
+
+.form-group select:focus,
+.packages-toolbar select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(8,127,140,0.10);
+}
+
+/* Buttons */
+.primary-button,
+.secondary-button,
+.book-button {
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    background: var(--primary);
+    padding: 13px 25px;
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(8,127,140,0.25);
+}
+
+.secondary-button {
+    border-radius: 30px;
+    padding: 12px 22px;
+}
+
+/* Destination section */
+.destinations-section {
+    padding: 90px 0;
+    background: linear-gradient(180deg, #f5f8fa, #edf6f7);
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 38px);
+}
+
+.section-heading .eyebrow {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* Destination grid */
+.destination-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+/* Travel cards */
+.destination-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 25px rgba(20,55,90,0.07);
+    transition: all 0.35s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 45px rgba(20,55,90,0.15);
+}
+
+.destination-image {
+    height: 230px;
+    transition: transform 0.5s ease;
+}
+
+.destination-card:hover .destination-image {
+    transform: scale(1.04);
+}
+
+/* Card content */
+.card-content {
+    padding: 24px;
+}
+
+.card-content h3 {
+    color: #123e50;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.card-content p {
+    color: #718096;
+    line-height: 1.8;
+}
+
+.package-details {
+    padding-top: 15px;
+    border-top: 1px solid #edf1f4;
+}
+
+.package-duration {
+    background: #e6f7f7;
+    color: #087f8c;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.package-price {
+    color: #087f8c;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* Booking button */
+.book-button {
+    padding: 13px;
+    background: linear-gradient(135deg, #087f8c, #075b68);
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.book-button:hover {
+    background: linear-gradient(135deg, #ffb703, #ff9800);
+    color: #183044;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+.site-footer {
+    padding: 45px 0;
+    background: linear-gradient(120deg, #092e3d, #075b68);
+    color: white;
+}
+
+.site-footer p {
+    line-height: 1.9;
+}
+
+/* Loading and empty messages */
+#loadingMessage,
+#emptyMessage {
+    padding: 35px;
+    font-size: 15px;
+}
+
+.error-message {
+    border-radius: 12px;
+}
+
+/* Dark mode */
+body.dark-mode {
+    --page-bg: #101c29;
+    --card-bg: #192b3c;
+    --text: #edf5fa;
+    --muted: #b4c3d0;
+    --border: #30475a;
+}
+
+body.dark-mode .site-header {
+    background: rgba(20,35,52,0.96);
+}
+
+body.dark-mode .destinations-section {
+    background: #101c29;
+}
+
+body.dark-mode .destination-card {
+    background: #192b3c;
+}
+
+body.dark-mode .card-content h3 {
+    color: #72d6dc;
+}
+
+body.dark-mode .package-duration {
+    background: #23414c;
+    color: #8be1e4;
+}
+
+body.dark-mode .preferences-section {
+    background: #192b3c;
+}
+
+body.dark-mode .promo-section {
+    background: #1b3042;
+}
+
+body.dark-mode .form-group select,
+body.dark-mode .packages-toolbar select {
+    background: #192b3c;
+    color: white;
+    border-color: #30475a;
+}
+
+/* Smooth animations */
+html {
+    scroll-behavior: smooth;
+}
+
+.destination-card,
+.primary-button,
+.book-button,
+.secondary-button,
+.theme-button {
+    transition: all 0.3s ease;
+}
+
+/* Tablet */
+@media(max-width: 850px) {
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+}
+
+/* Mobile */
+@media(max-width: 580px) {
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+        font-size: 14px;
+    }
+
+    .preferences-section,
+    .destinations-section {
+        padding: 55px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .destination-image {
+        height: 220px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+}
